@@ -1,4 +1,3 @@
-# PowerShell 6 to 7 Migration Guide
 As we are quickly approaching end of life for PowerShell 6, we encourage developers to upgrade their PowerShell 6 to PowerShell 7, in order to get full support for PowerShell. 
 
 For more information on PowerShell lifecycle timeline, please refer to this [page](https://docs.microsoft.com/en-us/powershell/scripting/powershell-support-lifecycle?view=powershell-7#powershell-releases-end-of-life).
