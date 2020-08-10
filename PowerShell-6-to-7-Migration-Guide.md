@@ -34,7 +34,7 @@ For more information on PowerShell lifecycle timeline, please refer to this [pag
 5. Click on General Settings blade, change the PowerShell Version Setting to 7.0. and click **Save**
 ![PowerShell Version](https://user-images.githubusercontent.com/5436734/89693014-1b35ff00-d8c2-11ea-9e25-d42981958b0f.PNG)
 
-### Using PowerShell Azure Resource Manager
+### Using Azure PowerShell 
 
 1. To check the verify that your function app is running on Azure function runtime v3, execute  
 ```
