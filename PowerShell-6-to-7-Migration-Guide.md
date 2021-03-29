@@ -54,7 +54,30 @@ Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupN
 Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupName/providers/Microsoft.Web/sites/$AppName/config/web" -UsePatchSemantics -Properties @{ powerShellVersion = '~7' } -Force
 ```
 
+### Creating Azure Functions using PowerShell 7 in ARM template 
 
+In your ARM template, please specify these settings:
+```output
+
+        "siteConfig": {
+            "appSettings": [
+                ...
+                {
+                    "name": "FUNCTIONS_EXTENSION_VERSION",
+                    "value": "~3"
+                },
+                {
+                    "name": "FUNCTION_WORKER_RUNTIME",
+                    "value": "powershell"
+                },
+                ...
+            ],
+            ...
+            "use32bitworkerprocess": true, 
+            "powerShellVersion": ~7,
+            ...
+        }
+```
 
 
 
