@@ -1,0 +1,82 @@
+Follow this guide to upgrade your existing Azure PowerShell Function Apps to PowerShell 7.2.
+
+To run your Function App on PowerShell 7.2, ensure the Functions Runtime version is set to ~4.
+
+
+## Developing PowerShell 7.2 function apps locally using VS Code 
+1. Open your Azure Functions App using VS Code 
+2. Navigate to "local.setting.json" 
+3. Add the property "FUNCTIONS_WORKER_RUNTIME_VERSION" and set the value to "7.2".
+
+The local.settings.json file should look like: 
+ ```
+{ 
+  "IsEncrypted": false, 
+  "Values": { 
+    "AzureWebJobsStorage": "", 
+    "FUNCTIONS_WORKER_RUNTIME": "powershell", 
+    "FUNCTIONS_WORKER_RUNTIME_VERSION" : "7.2" 
+  } 
+} 
+ ```
+
+
+## Upgrading your Function App to run on PowerShell 7.2
+
+## Using Azure Portal
+1. Login to Azure Portal 
+2. Navigate To Azure Functions Portal 
+3. On the left Panel, click on **Configuration** under **Settings**
+4. Click on **Function Runtime Settings** blade, verify that the **Runtime version** is set to **~4**. If not, set it to ~4 and click **Save**
+
+![Functions Runtime Settings](https://user-images.githubusercontent.com/108835427/178374423-2dde2684-9d89-477f-a180-f7227164a3b0.png)
+
+____
+5. Click on **General settings** blade, change the PowerShell Version Setting to **7.2**. Click **Save**
+![PowerShell Version](https://user-images.githubusercontent.com/108835427/178374435-7f0e2a7d-913b-4a07-b0ed-a589c6cfecd2.png)
+
+
+## Using Azure PowerShell 
+
+1. To verify that your function app is running on Azure Functions Runtime v4, execute the following commands
+```
+$SubId = … 
+$ResourceGroupName = ... 
+$AppName = ... 
+
+Get-AzFunctionAppSetting  -Name $AppName -ResourceGroupName $ResourceGroupName -SubscriptionId $SubId  
+```
+
+2. If the value of the AppSetting FUNCTIONS_EXTENSION_VERSION is not set to ~4, that means you are not running on the latest Azure Functions v4 runtime. Execute the following command to upgrade: 
+```
+Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupName/providers/Microsoft.Web/sites/$AppName/config/appsettings" -UsePatchSemantics -Properties @{  FUNCTIONS_EXTENSION_VERSION  = '~4' } -Force 
+```
+
+3. Once the Azure Function runtime is upgraded to v4. execute the command below to migrate to PowerShell 7.2: 
+```
+Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupName/providers/Microsoft.Web/sites/$AppName/config/web" -UsePatchSemantics -Properties @{ powerShellVersion = '7.2' } -Force 
+```
+
+
+## Creating Azure Functions using PowerShell 7.2 in ARM template 
+
+In your ARM template, please specify these settings: 
+```output 
+        "siteConfig": { 
+            "appSettings": [ 
+                ... 
+                { 
+                    "name": "FUNCTIONS_EXTENSION_VERSION", 
+                    "value": "~4" 
+                }, 
+                { 
+                    "name": "FUNCTION_WORKER_RUNTIME", 
+                    "value": "powershell" 
+                }, 
+                ... 
+            ], 
+            ... 
+            "powerShellVersion": “7.2”, 
+            ... 
+        } 
+```
