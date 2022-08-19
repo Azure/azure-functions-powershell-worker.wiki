@@ -24,6 +24,9 @@ The local.settings.json file should look like:
 ## Upgrading your Function App to run on PowerShell 7.2
 
 ## Using Azure Portal
+
+_Note: Upgrading the language version of Linux Function Apps is currently not supported via the portal experience. For Linux, follow the instructions below for PowerShell/ARM_
+
 1. Login to Azure Portal 
 2. Navigate To Azure Functions Portal 
 3. On the left Panel, click on **Configuration** under **Settings**
@@ -38,6 +41,7 @@ ____
 
 ## Using Azure PowerShell 
 
+### For Windows
 1. To verify that your function app is running on Azure Functions Runtime v4, execute the following commands
 ```
 $SubId = … 
@@ -57,9 +61,14 @@ Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupN
 Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupName/providers/Microsoft.Web/sites/$AppName/config/web" -UsePatchSemantics -Properties @{ powerShellVersion = '7.2' } -Force 
 ```
 
+### For Linux
+1. Since Linux support for Azure Function PowerShell Apps was not available prior to Functions Runtime v4, your App should already be on Functions Runtime v4. To upgrade your Linux PowerShell Function App to 7.2, execute the command below:
+```
+Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupName/providers/Microsoft.Web/sites/$AppName/config/web" -UsePatchSemantics -Properties @{ linuxFxVersion = 'PowerShell|7.2' } -Force
+```
 
 ## Creating Azure Functions using PowerShell 7.2 in ARM template 
-
+### For Windows
 In your ARM template, please specify these settings: 
 ```output 
         "siteConfig": { 
@@ -76,7 +85,28 @@ In your ARM template, please specify these settings:
                 ... 
             ], 
             ... 
-            "powerShellVersion": “7.2”, 
+            "powerShellVersion": "7.2", 
             ... 
         } 
+```
+
+### For Linux
+```output 
+"siteConfig": {
+    "appSettings": [
+        ...
+        {
+            "name": "FUNCTIONS_EXTENSION_VERSION",
+            "value": "~4"
+        },
+        {
+            "name": "FUNCTION_WORKER_RUNTIME",
+            "value": "powershell"
+        },
+        ...
+    ],
+    ...
+    "linuxFxVersion": "PowerShell|7.2",
+    ...
+}
 ```
