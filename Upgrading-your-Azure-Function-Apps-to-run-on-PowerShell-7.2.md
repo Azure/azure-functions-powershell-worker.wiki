@@ -1,3 +1,5 @@
+_**Note**: On 3 December 2022, support for PowerShell 7.0 in Azure Functions will end. Your existing workloads and apps that are hosted on Functions will continue to run, but we'll no longer provide updates or customer service for PowerShell 7.0. To ensure that your Functions apps are fully supported, you'll need to upgrade them to PowerShell 7.2 by that date. Learn more about [PowerShell End-of-support dates](https://docs.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle?view=powershell-7.2#powershell-end-of-support-dates)._
+
 Follow this guide to upgrade your existing Azure PowerShell Function Apps to PowerShell 7.2.
 
 To run your Function App on PowerShell 7.2, ensure the Functions Runtime version is set to ~4.
