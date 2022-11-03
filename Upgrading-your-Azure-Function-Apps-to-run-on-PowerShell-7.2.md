@@ -58,7 +58,12 @@ Get-AzFunctionAppSetting  -Name $AppName -ResourceGroupName $ResourceGroupName -
 Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupName/providers/Microsoft.Web/sites/$AppName/config/appsettings" -UsePatchSemantics -Properties @{  FUNCTIONS_EXTENSION_VERSION  = '~4' } -Force 
 ```
 
-3. Once the Azure Function runtime is upgraded to v4. execute the command below to migrate to PowerShell 7.2: 
+3. When running on Windows, you also need to enable .NET 6.0, which is required by version 4.x of the runtime.
+```
+Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupName/providers/Microsoft.Web/sites/$AppName/config/web" -UsePatchSemantics -Properties @{ "NetFrameworkVersion"  = 'v6.0' } -Force
+```
+
+4. Once the Azure Function runtime is upgraded to v4, execute the command below to migrate to PowerShell 7.2: 
 ```
 Set-AzResource -ResourceId "/subscriptions/$SubId/resourceGroups/$ResourceGroupName/providers/Microsoft.Web/sites/$AppName/config/web" -UsePatchSemantics -Properties @{ powerShellVersion = '7.2' } -Force 
 ```
