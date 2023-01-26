@@ -2,9 +2,9 @@ _**Note**: Support for PowerShell 7.0 in Azure Functions has ended on 3 December
 
 # Follow this guide to upgrade your existing Azure PowerShell Function Apps to PowerShell 7.2.
 
-To run your Function App on PowerShell 7.2, ensure the Functions Runtime version is set to ~4.
+To run your Function App on PowerShell 7.2, ensure the value of FUNCTIONS_EXTENSION_VERSION is set to ~4.
 
-**In PowerShell Functions, "~7" refers to "7.0.x". We do not automatically upgrade PowerShell Function apps that have "~7" to "7.2". Going forward we will require that apps specify both the major and minor version they want to target. Hence, it is necessary to mention "7.2" if you want to target "7.2.x"**
+**In PowerShell Functions, the value "~7" for FUNCTIONS_WORKER_RUNTIME_VERSION refers to "7.0.x". We do not automatically upgrade PowerShell Function apps that have "~7" to "7.2". Going forward we will require that apps specify both the major and minor version they want to target. Hence, it is necessary to mention "7.2" if you want to target "7.2.x"**
 
 ## Developing PowerShell 7.2 function apps locally using VS Code 
 1. Open your Azure Functions App using VS Code 
