@@ -1,4 +1,4 @@
-The v2 programming model is designed to provide a development experience that is more familiar to PowerShell developers, you can use the following guidance to learn more about it, and test out a private local version.
+The v2 programming model is designed to provide a development experience that is more familiar to PowerShell developers. The new programming model is currently not released, and timeline is TBD. You can use the following guidance to learn more about it, and test out a private local version.
   
 Note that leveraging the v2 programming model will provide an improved and seamless way to create functions, with the underlying deployment, debugging, and monitoring experience remaining the same.
    
