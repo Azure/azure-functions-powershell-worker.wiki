@@ -46,6 +46,41 @@ $value =  ([HttpResponseContext]@{
 })    
 $value | Push-OutputBinding -Name Response  
 ```   
+
+Comparing the folder structure of v1 and v2:
+
+The following is the folder structure for a function application containing three functions.
+
+v1
+* .vscode
+* EventGridTrigger1
+   * function.json
+   * run.ps1
+* HttpTrigger1
+   * function.json
+   * run.ps1
+* TimerTrigger1
+   * function.json
+   * run.ps1
+* .funcignore
+* .gitignore
+* host.json
+* local.settings.json
+* profile.ps1
+* requirements.psd1
+
+v2
+* .vsode
+* .funcignore
+* .gitignore
+* functions.ps1
+* host.json
+* local.settings.json
+* profile.ps1
+* requirements.psd1
+
+As you can see, the folder structure of a function application using the v2 programming model is simpler and flat.
+
 ### Supported Today   
 Triggers: 
 * HTTP 
