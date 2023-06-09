@@ -16,7 +16,7 @@ Note that leveraging the v2 programming model will provide an improved and seaml
 Comparing the v1 and v2 programming models 
   
 v1 
-```powershell 
+```powershell
 function StripForPs1Example {  
     [Function()]  
     param(  
@@ -32,6 +32,50 @@ function StripForPs1Example {
     $value | Push-OutputBinding -Name Response  
 }  
 ``` 
+
+run.ps1
+
+```powershell
+using namespace System.Net
+
+# Input bindings are passed in via param block.
+param($Request, $TriggerMetadata)
+
+# Write to the Azure Functions log stream.
+Write-Host "PowerShell HTTP trigger function processed a request."
+
+$body = "Hello from PowerShell v1 programming model"
+
+# Associate values to output bindings by calling 'Push-OutputBinding'.
+Push-OutputBinding -Name Response -Value ([HttpResponseContext]@{
+    StatusCode = [HttpStatusCode]::OK
+    Body = $body
+})
+```
+
+function.json
+
+```json
+{
+  "bindings": [
+    {
+      "authLevel": "function",
+      "type": "httpTrigger",
+      "direction": "in",
+      "name": "Request",
+      "methods": [
+        "get",
+        "post"
+      ]
+    },
+    {
+      "type": "http",
+      "direction": "out",
+      "name": "Response"
+    }
+  ]
+}
+```
 v2   
 ```powershell 
 [Function()]  
