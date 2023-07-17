@@ -1,4 +1,10 @@
-The v2 programming model is designed to provide a development experience that is more familiar to PowerShell developers. The new programming model is currently not released, and timeline is TBD. You can use the following guidance to learn more about it, and test out a private local version.
+The new "v2" programming model is designed to provide an idiomatic development experience for PowerShell developers. Although this new experience is yet be released (timeline TBD), you can use this document to learn more about it and test it out locally.
+
+### Why the new programming model?
+
+In accordance with user feedback, we wanted to provide a more frictionless onboarding experience for customers that would simultaneously reduce the complexity of an app's code and file structure. 
+
+To that end, the Azure Functions PowerShell team reimagined PowerShell-based Azure Functions development by flattening an app's directory structure, allowing multiple function definitions within the same file, and reducing complexity by streamlining Function definitions and removing the language-agnostic function.json files. 
   
 Note that leveraging the v2 programming model will provide an improved and seamless way to create functions, with the underlying deployment, debugging, and monitoring experience remaining the same.
    
@@ -15,23 +21,7 @@ Note that leveraging the v2 programming model will provide an improved and seaml
   
 Comparing the v1 and v2 programming models 
   
-v1 
-```powershell
-function StripForPs1Example {  
-    [Function()]  
-    param(  
-        [HttpTrigger()]  
-        $Request,  
-        $TriggerMetadata  
-    )  
-   
-    $value =  ([HttpResponseContext]@{    
-        StatusCode = [HttpStatusCode]::OK  
-        Body = 'New Programming Model rules! (Hero executed)'    
-    })    
-    $value | Push-OutputBinding -Name Response  
-}  
-``` 
+## v1 
 
 run.ps1
 
@@ -76,7 +66,7 @@ function.json
   ]
 }
 ```
-v2   
+## v2   
 ```powershell 
 [Function()]  
 param(  
@@ -95,7 +85,7 @@ Comparing the folder structure of v1 and v2:
 
 The following is the folder structure for a function application containing three functions.
 
-v1
+## v1
 * .vscode
 * EventGridTrigger1
    * function.json
@@ -113,7 +103,7 @@ v1
 * profile.ps1
 * requirements.psd1
 
-v2
+## v2
 * .vsode
 * .funcignore
 * .gitignore
