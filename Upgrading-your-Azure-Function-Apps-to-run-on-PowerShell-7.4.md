@@ -41,7 +41,7 @@ _Note: Upgrading the language version of Linux Function Apps is currently not su
 
 ____
 5. Click on **General settings** blade, change the PowerShell Version Setting to **7.4**. Click **Save**
-![PowerShell Version](https://user-images.githubusercontent.com/108835427/178374435-7f0e2a7d-913b-4a07-b0ed-a589c6cfecd2.png)
+![PowerShell Version](https://github.com/user-attachments/assets/8f021a30-53a8-4170-9090-1e98f21ca618)
 
 
 ## Using Azure PowerShell 
