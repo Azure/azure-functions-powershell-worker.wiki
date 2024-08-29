@@ -22,7 +22,7 @@ For example, your HTTP-triggered function may receive the following JSON payload
 
 When using PowerShell 7.2 and earlier, you could access the value of the `name` property by using either `$Request.Body.name` or `$Request.Body.Name`. In PowerShell 7.4, you _must_ match the case of the property name in the JSON payload. In this example, you must use `$Request.Body.name` to access the value of the `name` property. The `$Request.Body.Name` expression will return `$null` without reporting any error.
 
-If you cannot guarantee the case of the property names in the JSON payload because you the client can use different casing and you are not in control of the client, you can convert the `OrderedHashtable` to a case-insensitive `Hashtable` using the following code:
+If you cannot guarantee the case of the property names in the JSON payload because your client can use different casing and you are not in control of the client, you can convert the `OrderedHashtable` to a case-insensitive `Hashtable` using the following code:
 
 ```powershell
 $Request.Body = [HashTable]::New($Request.Body, [StringComparer]::OrdinalIgnoreCase)
