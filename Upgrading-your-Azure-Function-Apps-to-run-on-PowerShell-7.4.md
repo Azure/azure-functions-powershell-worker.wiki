@@ -25,7 +25,7 @@ When using PowerShell 7.2 and earlier, you could access the value of the `name` 
 If you cannot guarantee the case of the property names in the JSON payload because your client can use different casing and you are not in control of the client, you can convert the `OrderedHashtable` to a case-insensitive `Hashtable` using the following code:
 
 ```powershell
-$Request.Body = [HashTable]::New($Request.Body, [StringComparer]::OrdinalIgnoreCase)
+$convertedBody = [HashTable]::New($Request.Body, [StringComparer]::OrdinalIgnoreCase)
 ```
 
 If your data may contain nested `OrderedHashtable` objects, you can also convert all `OrderedHashtable` objects to `Hashtable` objects using the following code:
@@ -45,7 +45,7 @@ function ConvertTo-Hashtable ([System.Management.Automation.OrderedHashtable] $O
     return $hashtable
 }
 
-$Request.Body = ConvertTo-Hashtable $Request.Body
+$convertedBody = ConvertTo-Hashtable $Request.Body
 ```
 
 After this conversion, the order of properties will be lost, but you can access the values using case-insensitive property names, as in PowerShell 7.2 and earlier.
