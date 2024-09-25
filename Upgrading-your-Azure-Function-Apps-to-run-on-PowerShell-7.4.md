@@ -48,7 +48,7 @@ function ConvertTo-Hashtable ([System.Management.Automation.OrderedHashtable] $O
 $convertedBody = ConvertTo-Hashtable $Request.Body
 ```
 
-After this conversion, the order of properties will be lost, but you can access the values using case-insensitive property names, as in PowerShell 7.2 and earlier.
+Using either of these methods, $convertedBody will contain a copy of the $request.Body with a case-insensitive hash table. After this conversion, the order of properties will be lost, but you can access the values using case-insensitive property names, as in PowerShell 7.2 and earlier.
 
 This change corresponds to the following change in PowerShell 7.3: [Change ConvertFrom-Json -AsHashtable to use ordered hashtable #17405](https://github.com/PowerShell/PowerShell/pull/17405).
 
