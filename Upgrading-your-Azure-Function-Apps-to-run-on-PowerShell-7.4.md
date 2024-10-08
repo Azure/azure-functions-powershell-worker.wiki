@@ -52,6 +52,12 @@ Using either of these methods, $convertedBody will contain a copy of the $reques
 
 This change corresponds to the following change in PowerShell 7.3: [Change ConvertFrom-Json -AsHashtable to use ordered hashtable #17405](https://github.com/PowerShell/PowerShell/pull/17405).
 
+#### Invoke-WebRequest/Invoke-RestMethod changes
+
+Beginning in PowerShell 7.4, character encoding for requests defaults to UTF-8 instead of ASCII. This has caused issues when migrating apps which rely on specific encoding settings from the 7.2 implementation or which may encounter non-ANSI characters in request content. 
+
+Other potentially breaking changes to these cmdlets can be found throughout [the Invoke-WebRequest documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-webrequest?view=powershell-7.4#description) and [the Invoke-RestMethod documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/invoke-restmethod?view=powershell-7.4)
+
 #### PowerShell 7.3 and PowerShell 7.4 breaking changes
 
 Please review the following notes on breaking changes in PowerShell 7.3 and 7.4:
