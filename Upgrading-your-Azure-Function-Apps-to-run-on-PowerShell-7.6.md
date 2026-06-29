@@ -25,7 +25,7 @@ Starting with PowerShell 7.6, the Functions worker uses the **standalone Durable
 
 **Option 1 — Adopt the standalone SDK (recommended)**
 
-Install the [`AzureFunctions.PowerShell.Durable.SDK`](https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-powershell-v2-sdk-migration-guide) module (via managed dependencies in `requirements.psd1`, or by bundling it in your app content) and import it by adding the following line to your `profile.ps1`:
+Install the [`AzureFunctions.PowerShell.Durable.SDK`](https://learn.microsoft.com/azure/durable-task/durable-functions/durable-functions-powershell-v2-sdk-migration-guide) module (via [managed dependencies](https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-powershell?tabs=portal#dependency-management) in `requirements.psd1`, or by bundling it in your app content) and import it by adding the following line to your `profile.ps1`:
 
 ```powershell
 Import-Module AzureFunctions.PowerShell.Durable.SDK -ErrorAction Stop
